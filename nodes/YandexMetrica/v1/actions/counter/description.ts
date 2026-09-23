@@ -306,7 +306,7 @@ const includeField: INodeProperties = {
 		{ name: 'Operations', value: 'operations' },
 	],
 	description:
-		'Какие блоки приложить к счётчику. Each one costs size: asking for goals and grants on a list of fifty counters turns a small answer into a large one, so the default asks for none.',
+		'Какие блоки приложить к счётчику. Each one costs size: asking for goals and grants on a long list of counters turns a small answer into a large one, so the default asks for none.',
 };
 
 const labelFields: INodeProperties[] = [

@@ -87,7 +87,7 @@ const fields: INodeProperties[] = [
 	},
 	uploadRowsProperty(
 		'userParam',
-		'[{ "client_id": "133591247640966458", "tariff": "pro", "ltv": 48000 }]',
+		'[{ "client_id": "1234567890123456789", "tariff": "pro", "ltv": 48000 }]',
 		'Строки файла: массив объектов, по объекту на посетителя. The first column is the identifier — client_id or user_id to match Identifier Type — and every other column becomes a parameter of that name. Nested structure is not supported here: a dotted name such as billing.plan is how a hierarchy is expressed.',
 	),
 	uploadCommentProperty('userParam'),

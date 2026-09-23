@@ -35,11 +35,11 @@ export const SCOPE_FOR = {
  * What the Test button asks.
  *
  * `GET /management/v1/counters?per_page=1` is the cheapest call in the API that
- * still proves the token is real: it needs only `metrika:read`, answers in well
- * under a kilobyte, and exists for every account including one with no counters
- * at all. Nothing that needs `metrika:write` is used here on purpose — testing
- * with a write method would fail a read-only token that is perfectly good for
- * the reports half of this node.
+ * still proves the token is real: it needs only `metrika:read`, asks for one
+ * counter with no optional blocks, and exists for every account including one
+ * with no counters at all. Nothing that needs `metrika:write` is used here on
+ * purpose — testing with a write method would fail a read-only token that is
+ * perfectly good for the reports half of this node.
  */
 const TEST_URL = `${API_BASE_URL}/management/v1/counters?per_page=1&field=`;
 

@@ -79,7 +79,7 @@ const fields: INodeProperties[] = [
 		default: '',
 		required: true,
 		displayOptions: showFor(['send']),
-		placeholder: '133591247640966458',
+		placeholder: '1234567890123456789',
 		description: 'Идентификатор посетителя — целое неотрицательное число, каким его отдаёт ym(counter, "getClientID") на сайте. An identifier Metrica has never seen starts a new visitor rather than continuing an existing one.',
 	},
 	{

@@ -87,7 +87,7 @@ const fields: INodeProperties[] = [
 		typeOptions: { rows: 5 },
 		displayOptions: showFor(['upload']),
 		placeholder:
-			'[{ "uniq_id": "J3QQ4-H7H2V", "name": "Иванов И.", "emails": ["ivanov@example.com"], "client_ids": [133591247640966458] }]',
+			'[{ "uniq_id": "J3QQ4-H7H2V", "name": "Иванов И.", "emails": ["ivanov@example.com"], "client_ids": [1234567890123456789] }]',
 		description:
 			'Массив контактов. Only uniq_id is required, and it is your CRM\'s own identifier; name, emails, phones, emails_md5, phones_md5, client_ids, birth_date, create_date_time and attribute_values are optional. Use the md5 variants when the plain contact details must not leave your systems — Metrica matches on them just as well.',
 	},

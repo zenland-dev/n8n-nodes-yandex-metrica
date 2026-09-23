@@ -78,7 +78,7 @@ const fields: INodeProperties[] = [
 	},
 	uploadRowsProperty(
 		'offlineConversion',
-		'[{ "ClientId": "133591247640966458", "Target": "ORDER", "DateTime": 1481718166, "Price": 12000, "Currency": "RUB" }]',
+		'[{ "ClientId": "1234567890123456789", "Target": "ORDER", "DateTime": 1481718166, "Price": 12000, "Currency": "RUB" }]',
 		'Строки файла: массив объектов, по объекту на конверсию. Required columns are the identifier (ClientId, UserId or Yclid), Target with the goal identifier, and DateTime as a Unix timestamp; Price and Currency are optional. Metrica matches columns by name, so a misspelling invalidates the whole upload rather than one field.',
 	),
 	uploadCommentProperty('offlineConversion'),

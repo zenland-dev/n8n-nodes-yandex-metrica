@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.6
+
+- Descriptions, comments and the README no longer quote sizes and counts as if measured: a
+  long counter list is "many times heavier", an agency has "many clients". The sample
+  ClientID in the upload examples is now an obvious placeholder.
+
 ## 0.0.5
 
 First release, and deliberately numbered below 0.1.0: nothing here has been run against a

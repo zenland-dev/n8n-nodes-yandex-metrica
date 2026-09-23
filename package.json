@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-yandex-metrica",
-	"version": "0.0.5",
+	"version": "0.0.6",
 	"description": "Yandex Metrica node for n8n: reports, raw visit logs, counters, goals, segments, CRM and offline data import, Measurement Protocol events",
 	"keywords": [
 		"n8n-community-node-package",

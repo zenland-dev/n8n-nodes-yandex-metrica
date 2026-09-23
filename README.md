@@ -56,7 +56,7 @@ exchange n8n renews the token by itself, which is the only reason to prefer it.
 
 The counter is not part of either credential. One token opens every counter the account can
 see, so the counter is picked per operation from a dropdown — which is what lets an agency
-keep one credential and fifty clients.
+keep one credential for all of its clients.
 
 Neither credential can be used inside an HTTP Request node. The token credential has no
 `authenticate` block at all, so n8n never offers it there; the OAuth2 one pins *Allowed HTTP
@@ -179,8 +179,8 @@ comes out empty. Map the order statuses too: until each of your CRM's statuses i
 timezones. CRM uploads want `YYYY-MM-DD HH:MM:SS`. Offline conversions want a Unix timestamp
 in seconds. The fields say which is which.
 
-**Today's data is incomplete.** Logs API refuses the current day outright, and about 1% of
-visits are still being updated three days after they start, so a report ending `today` will
+**Today's data is incomplete.** Logs API refuses the current day outright, and some
+visits are still being updated up to three days after they start, so a report ending `today` will
 not match the same report run tomorrow.
 
 ## What is not here

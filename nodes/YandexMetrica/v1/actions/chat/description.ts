@@ -57,7 +57,7 @@ const fields: INodeProperties[] = [
 	},
 	uploadRowsProperty(
 		'chat',
-		'[{ "ClientId": "133591247640966458", "DateTime": 1481718166, "Target": "CHAT_STARTED" }]',
+		'[{ "ClientId": "1234567890123456789", "DateTime": 1481718166, "Target": "CHAT_STARTED" }]',
 		'Строки файла: массив объектов, по объекту на переписку. The identifier column and DateTime are required. Column names follow the chat transfer documentation rather than the offline conversion one, even though the endpoint is shared.',
 	),
 	uploadCommentProperty('chat'),

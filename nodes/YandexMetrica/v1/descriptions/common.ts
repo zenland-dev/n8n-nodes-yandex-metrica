@@ -5,7 +5,7 @@ import type { INodeProperties } from 'n8n-workflow';
  *
  * One OAuth token opens every counter the account can see, so the counter is a
  * per-request choice rather than a property of the credential — which is what
- * lets one credential serve an agency with fifty clients. The dropdown is filled
+ * lets one credential serve an agency with many clients. The dropdown is filled
  * from the account's own list; an expression can be typed in instead when the
  * number comes from the data.
  */

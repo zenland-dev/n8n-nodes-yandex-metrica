@@ -70,7 +70,7 @@ const fields: INodeProperties[] = [
 	},
 	uploadRowsProperty(
 		'call',
-		'[{ "ClientId": "133591247640966458", "DateTime": 1481718166, "PhoneNumber": "+70001234567", "TalkDuration": 140, "HoldDuration": 12, "CallMissed": 0 }]',
+		'[{ "ClientId": "1234567890123456789", "DateTime": 1481718166, "PhoneNumber": "+70001234567", "TalkDuration": 140, "HoldDuration": 12, "CallMissed": 0 }]',
 		'Строки файла: массив объектов, по объекту на звонок. The identifier column and DateTime are required; PhoneNumber, TalkDuration, HoldDuration, CallMissed, Tag, FirstTimeCaller, URL, StaticCall, Price and Currency are optional. Durations are in seconds and DateTime is a Unix timestamp.',
 	),
 	uploadCommentProperty('call'),

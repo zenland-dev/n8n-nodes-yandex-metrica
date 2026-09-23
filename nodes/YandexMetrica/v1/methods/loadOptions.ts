@@ -26,8 +26,8 @@ function currentCounter(this: ILoadOptionsFunctions): string {
  * Every counter the account can see.
  *
  * `field=` asks for none of the optional blocks — without it Metrica attaches
- * goals, filters, operations and grants to each counter, which turns a list of
- * fifty into a megabyte of JSON for a dropdown that shows names.
+ * goals, filters, operations and grants to each counter, which makes a long
+ * counter list many times heavier for a dropdown that shows names.
  */
 export async function getCounters(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 	const payload = await metricaCachedRequest.call(this, '/management/v1/counters', {

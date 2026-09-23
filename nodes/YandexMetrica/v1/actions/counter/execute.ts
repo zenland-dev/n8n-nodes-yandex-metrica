@@ -103,7 +103,7 @@ async function get(this: IExecuteFunctions, itemIndex: number): Promise<INodeExe
 		undefined,
 		// An empty `field` has to be sent as an empty string rather than omitted:
 		// left out entirely, Metrica attaches goals, filters, operations and grants
-		// to every counter, which is what turns a list of fifty into a megabyte.
+		// to every counter, which is what makes a long counter list many times heavier.
 		{ field: field.length > 0 ? field.join(',') : '' },
 		{ readOnly: true },
 	)) as IDataObject;
