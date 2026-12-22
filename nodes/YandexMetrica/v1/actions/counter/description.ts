@@ -226,7 +226,7 @@ const counterFields: INodeProperties[] = [
 		default: '',
 		typeOptions: { rows: 3 },
 		displayOptions: showFor(['create', 'update']),
-		placeholder: '{ "gdpr_agreement_accepted": 1 }',
+		placeholder: '{ "favorite": 1 }',
 		description:
 			'Поля счётчика, которых нет среди настроек выше. A counter has some seventy of them and this node offers the ones workflows actually set; anything here is merged into the counter object last and wins.',
 	},

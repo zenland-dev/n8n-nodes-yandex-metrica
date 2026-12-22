@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.0.7
+
+Corrections from Yandex's documentation as of December 2026. Still not run against a live counter.
+
+- **Session recording of a counter** is now switched by `code_options.visor`. The node used to send
+  `webvisor.arch_enabled`, a field Yandex marks obsolete and tells you to ignore, so the Webvisor
+  switch did nothing.
+- **Duration goals** go out as type `visit_duration` with the seconds in `duration`. The node sent
+  type `time` with the seconds in `depth`, neither of which the documentation knows. Saved workflows
+  need no change.
+- Ecommerce of a counter and With Subdomains of a filter are sent as 1 and 0; the documentation
+  changed them from true and false.
+- The example in Raw Counter JSON no longer uses `gdpr_agreement_accepted`, which is
+  gone from the documentation.
+
 ## 0.0.6
 
 - Descriptions, comments and the README no longer quote sizes and counts as if measured: a

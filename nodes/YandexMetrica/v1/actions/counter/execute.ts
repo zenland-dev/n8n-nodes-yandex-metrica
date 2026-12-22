@@ -10,9 +10,14 @@ import { listFrom, metricaApiRequest, metricaApiRequestAllItems } from '../../tr
  *
  * The nesting is the service's, not ours, and it is not guessable: the site goes
  * inside `site2`, extra domains inside `mirrors2` as objects rather than
- * strings, session recording inside `webvisor`, ecommerce inside `code_options`
- * beside the tag settings, and the Measurement Protocol switch inside
- * `counter_flags`. A flat field sent at the top level is silently ignored.
+ * strings, session recording and ecommerce inside `code_options` beside the tag
+ * settings, and the Measurement Protocol switch inside `counter_flags`. A flat
+ * field sent at the top level is silently ignored.
+ *
+ * Session recording is `code_options.visor`. `webvisor.arch_enabled` looks like
+ * the switch and is not: Yandex marks it obsolete and says to ignore it. The
+ * switches of `code_options` are the numbers 0 and 1, those of `counter_flags`
+ * true and false.
  */
 function counterPayload(this: IExecuteFunctions, itemIndex: number): IDataObject {
 	const settings = this.getNodeParameter('counterFields', itemIndex, {}) as IDataObject;
@@ -34,8 +39,10 @@ function counterPayload(this: IExecuteFunctions, itemIndex: number): IDataObject
 		counter.autogoals_enabled = settings.autogoalsEnabled;
 	}
 
-	if (settings.webvisor !== undefined) counter.webvisor = { arch_enabled: settings.webvisor };
-	if (settings.ecommerce !== undefined) counter.code_options = { ecommerce: settings.ecommerce };
+	const codeOptions: IDataObject = {};
+	if (settings.webvisor !== undefined) codeOptions.visor = settings.webvisor === true ? 1 : 0;
+	if (settings.ecommerce !== undefined) codeOptions.ecommerce = settings.ecommerce === true ? 1 : 0;
+	if (Object.keys(codeOptions).length > 0) counter.code_options = codeOptions;
 
 	if (settings.measurementEnabled !== undefined) {
 		counter.counter_flags = { measurement_enabled: settings.measurementEnabled };

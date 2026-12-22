@@ -6,7 +6,7 @@ import { crudExecute } from '../shared/crud';
 /**
  * The filter object.
  *
- * `with_subdomains` is sent as a real boolean rather than dropped when false:
+ * `with_subdomains` is a number, 0 or 1, and 0 is sent rather than dropped:
  * Metrica keeps the previous value for a field left out of an update, so an
  * untouched switch would quietly stay on.
  */
@@ -21,7 +21,8 @@ function buildBody(this: IExecuteFunctions, itemIndex: number): IDataObject {
 		status: this.getNodeParameter('status', itemIndex, ''),
 	});
 
-	filter.with_subdomains = this.getNodeParameter('withSubdomains', itemIndex, false);
+	filter.with_subdomains =
+		this.getNodeParameter('withSubdomains', itemIndex, false) === true ? 1 : 0;
 
 	if (type === 'interval') {
 		filter.start_ip = this.getNodeParameter('startIp', itemIndex, '');

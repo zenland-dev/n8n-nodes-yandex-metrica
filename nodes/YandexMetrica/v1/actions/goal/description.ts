@@ -103,7 +103,8 @@ const fields: INodeProperties[] = [
 		displayOptions: {
 			show: { resource: ['goal'], operation: WRITE, type: ['number', 'time'] },
 		},
-		description: 'Сколько страниц для цели на глубину, либо сколько секунд для цели на время',
+		description:
+			'Сколько страниц для цели на глубину, либо сколько секунд для цели на время. Metrica takes a page depth of 2 or more.',
 	},
 	{
 		displayName: 'Default Price',

@@ -12,7 +12,7 @@ never saw — an offline deal, a phone call, advertising spend, a CRM order.
 Written from scratch against [Yandex's own API documentation](https://yandex.ru/dev/metrika/ru/).
 No code from any other package.
 
-> **0.0.5 has not been run against a live counter.** The version is numbered below 0.1.0 for
+> **This node has not been run against a live counter.** The version is numbered below 0.1.0 for
 > exactly that reason. Build, lint and packaging are clean and the node loads, but every
 > request shape here comes from the documentation rather than from a reply Metrica actually
 > sent. Point it at a test counter, read what comes back, and open an issue for anything that

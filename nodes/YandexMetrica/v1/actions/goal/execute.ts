@@ -6,10 +6,10 @@ import { crudExecute } from '../shared/crud';
 /**
  * The goal object, assembled from the fields the node offers.
  *
- * `depth` carries two different meanings because Metrica does: a page-depth goal
- * counts pages in `depth`, and a duration goal counts seconds in the same field.
- * Only one of the two is ever visible at a time, so the field is written for
- * whichever type is selected and left out otherwise.
+ * One field of the node, Depth or Seconds, feeds two of Metrica's: a page-depth
+ * goal counts pages in `depth`, a duration goal counts seconds in `duration`.
+ * The duration goal is `visit_duration` to Metrica; the node's own value for it
+ * stays `time`, because saved workflows hold it.
  */
 function buildBody(this: IExecuteFunctions, itemIndex: number): IDataObject {
 	const type = this.getNodeParameter('type', itemIndex, 'action') as string;
@@ -20,13 +20,15 @@ function buildBody(this: IExecuteFunctions, itemIndex: number): IDataObject {
 
 	const goal: IDataObject = omitEmpty({
 		name: this.getNodeParameter('name', itemIndex, ''),
-		type,
+		type: type === 'time' ? 'visit_duration' : type,
 		default_price: this.getNodeParameter('defaultPrice', itemIndex, 0) || undefined,
 		is_favorite: this.getNodeParameter('isFavorite', itemIndex, false) ? 1 : undefined,
 	});
 
-	if (type === 'number' || type === 'time') {
+	if (type === 'number') {
 		goal.depth = this.getNodeParameter('depth', itemIndex, 2);
+	} else if (type === 'time') {
+		goal.duration = this.getNodeParameter('depth', itemIndex, 2);
 	} else if (conditions.length > 0) {
 		goal.conditions = conditions.map((condition) => ({
 			type: condition.type,
